@@ -1,0 +1,24 @@
+LISTA DE EXERCICIOS - BASEAPPOGL
+
+EXECUTAR
+Abra Iniciar.bat. O programa inicia na atividade 1. Use as teclas 1, 2,
+3 e 4 para selecionar as atividades; 0 abre a cena original da base.
+W/A/S/D movimentam a camera, Q/E descem e sobem, o mouse gira a camera,
+a roda do mouse altera o zoom e Esc fecha o programa.
+
+O executavel foi compilado em Debug x64 nesta maquina e depende do runtime
+de depuracao do Visual C++. Para editar, abra BaseAppOGL.sln no Visual Studio,
+restaure as dependencias do vcpkg e compile em Debug x64. Execute com a pasta
+do projeto como diretorio de trabalho, para localizar shaders e texturas.
+
+IMPLEMENTACAO
+1. A cena existente usa as primitivas da base: a funcao DrawTree recebe
+posicao e escala; DrawSnowman aplica uma rotacao oscilante a toda a figura.
+A base usa OpenGL moderno, nao a antiga biblioteca GLAUX mencionada na lista.
+2. Cinco vetores guardam a altura e as cores das pilhas. A cada segundo e
+selecionada uma pilha ainda nao cheia; ao encher todas, reinicia no segundo
+seguinte, permitindo ver as cinco pilhas completas.
+3. A casa foi desenhada como uma malha de superficies com coordenadas do atlas;
+o solo e as caixas usam as imagens fornecidas, aplicadas as primitivas da base.
+4. O loader le grupos de cinco numeros (x, y, z, u, v), valida a quantidade
+de vertices e envia os triangulos e coordenadas de textura a GPU.
